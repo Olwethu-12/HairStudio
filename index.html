@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Home</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Your CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="navbar">
+  <div class="logo">
+    <img src="https://i.postimg.cc/x8GCtFR5/thando-logo.png" alt="Hair Studio Logo" class="logo-img" />
+    Thando & Anele's Hair Studio
+  </div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="cart.html">Cart</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h2>Find Your Perfect Wig</h2>
+  <p>Premium quality wigs, natural texture, and elegant style. Shop now and feel confident.</p>
+  <div class="hero-buttons">
+    <button class="btn-primary" onclick="location.href='shop.html'">Shop Now</button>
+    <button class="btn-secondary" onclick="location.href='about.html'">Learn More</button>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-us">
+  <div>
+    <h3>Premium Quality</h3>
+    <p>Our wigs are carefully selected for texture, shine, and durability.</p>
+  </div>
+  <div>
+    <h3>Fast Delivery</h3>
+    <p>We process orders quickly and ensure safe packaging.</p>
+  </div>
+  <div>
+    <h3>Personal Support</h3>
+    <p>We guide you from selection to delivery with friendly support.</p>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products">
+  <h2>Featured Products</h2>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <h2>Leave a Review</h2>
+  <div class="review-form">
+    <input id="reviewName" type="text" placeholder="Your name" />
+    <textarea id="reviewText" placeholder="Write your review..."></textarea>
+    <button class="btn-primary" onclick="addReview()">Submit Review</button>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <h2>Testimonials</h2>
+  <div id="homeTestimonials" class="testimonials-grid"></div>
+  <button class="btn-secondary" onclick="openReviewsModal()">View All Reviews</button>
+</section>
+
+<!-- REVIEWS MODAL -->
+<div id="reviewsModal" class="modal hidden">
+  <div class="modal-content">
+    <h3>All Reviews</h3>
+    <div id="allReviewsList"></div>
+    <button class="btn-secondary" onclick="closeReviewsModal()">Close</button>
+  </div>
+</div>
+
+<!-- ADD TO CART MODAL -->
+<div id="cartModal" class="modal hidden">
+  <div class="modal-content">
+    <h3>Add to Cart</h3>
+    <div id="cartModalContent"></div>
+    <button class="btn-secondary" onclick="closeCartModal()">Close</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>©Thando & Anele's Hair Studio. All rights reserved.</p>
+</footer>
+
+<script>
+  const ADMIN_CODE = "1214";
+
+  const products = [
+    {
+      id: 1,
+      name: "13x4 waterwave frontal",
+      price: 800,
+      image: "https://i.postimg.cc/pr64j2Nn/Whats-App-Image-2026-01-22-at-00-33-04.jpg",
+      sizes: [
+        { inch: "12\"", price: 700 },
+        { inch: "14\"", price: 800 },
+        { inch: "16\"", price: 900 },
+        { inch: "18\"", price: 1000 }
+      ]
+    },
+    {
+      id: 2,
+      name: "Peruvian Straight",
+      price: 950,
+      image: "https://i.postimg.cc/QCKWwX68/Whats-App-Image-2026-01-22-at-00-33-05.jpg",
+      sizes: [
+        { inch: "12\"", price: 850 },
+        { inch: "14\"", price: 950 },
+        { inch: "16\"", price: 1050 }
+      ]
+    },
+    {
+      id: 3,
+      name: "Malaysian Body Wave",
+      price: 1050,
+      image: "https://i.postimg.cc/h4mL2rNt/Whats-App-Image-2026-01-22-at-00-33-05-(1).jpg",
+      sizes: [
+        { inch: "12\"", price: 950 },
+        { inch: "14\"", price: 1050 },
+        { inch: "16\"", price: 1150 }
+      ]
+    }
+  ];
+
+  const productGrid = document.getElementById("productGrid");
+
+  products.forEach(product => {
+    const card = document.createElement("div");
+    card.className = "product-card";
+
+    card.innerHTML = `
+      <img src="${product.image}" class="product-img" />
+      <h3>${product.name}</h3>
+      <p class="price">R${product.price}</p>
+      <button onclick="openProductModal(${product.id})">Add to Cart</button>
+    `;
+
+    productGrid.appendChild(card);
+  });
+
+  function openProductModal(productId) {
+    const product = products.find(p => p.id === productId);
+    const modal = document.getElementById("cartModal");
+    const content = document.getElementById("cartModalContent");
+
+    content.innerHTML = `
+      <p><strong>${product.name}</strong></p>
+      <img src="${product.image}" class="product-img" />
+      <label>Select inches:</label>
+      <select id="inchSelect">
+        ${product.sizes.map(s => `<option value="${s.price}">${s.inch} - R${s.price}</option>`).join("")}
+      </select>
+      <label>Quantity:</label>
+      <input id="quantity" type="number" value="1" min="1" />
+      <button class="btn-primary" onclick="addToCart(${product.id})">Add to Cart</button>
+    `;
+
+    modal.classList.remove("hidden");
+  }
+
+  function closeCartModal() {
+    document.getElementById("cartModal").classList.add("hidden");
+  }
+
+  function addToCart(productId) {
+    const product = products.find(p => p.id === productId);
+    const unitPrice = parseInt(document.getElementById("inchSelect").value);
+    const quantity = parseInt(document.getElementById("quantity").value);
+
+    let cart = JSON.parse(localStorage.getItem("hairCart")) || [];
+
+    cart.push({
+      id: product.id,
+      name: product.name,
+      price: unitPrice * quantity,   // ✅ FIXED
+      qty: quantity
+    });
+
+    localStorage.setItem("hairCart", JSON.stringify(cart));
+
+    alert("Added to cart!");
+    closeCartModal();
+  }
+
+  // REVIEWS LOGIC (UNCHANGED)
+  const reviewsKey = "hairStudioReviews";
+  let reviews = JSON.parse(localStorage.getItem(reviewsKey)) || [];
+
+  function loadHomeTestimonials() {
+    const container = document.getElementById("homeTestimonials");
+    container.innerHTML = "";
+
+    const latestReviews = reviews.slice(-3).reverse();
+    if (latestReviews.length === 0) {
+      container.innerHTML = "<p>No testimonials yet.</p>";
+      return;
+    }
+
+    latestReviews.forEach(r => {
+      const card = document.createElement("blockquote");
+      card.innerHTML = `${r.text}<span>- ${r.name}</span>`;
+      container.appendChild(card);
+    });
+  }
+
+  function addReview() {
+    const name = document.getElementById("reviewName").value.trim();
+    const text = document.getElementById("reviewText").value.trim();
+
+    if (!name || !text) return alert("Please fill in both fields.");
+
+    reviews.push({ name, text });
+    localStorage.setItem(reviewsKey, JSON.stringify(reviews));
+    loadHomeTestimonials();
+  }
+
+  loadHomeTestimonials();
+</script>
+
+</body>
+</html>
+
+
+
+

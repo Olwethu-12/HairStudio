@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Shop</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Your CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="navbar">
+  <div class="logo">
+    <img src="https://i.postimg.cc/x8GCtFR5/thando-logo.png" alt="Hair Studio Logo" class="logo-img" />
+    Thando & Anele's Hair Studio
+  </div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="cart.html">Cart</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</header>
+
+<!-- SHOP HERO -->
+<section class="hero">
+  <h2>Shop Our Collections</h2>
+  <p>Choose your texture and length. All wigs are available in different inches.</p>
+</section>
+
+<!-- COLLECTION FILTERS -->
+<section class="collections">
+  <button class="collection-btn active" onclick="filterCollection('all')">All</button>
+  <button class="collection-btn" onclick="filterCollection('brazilian')">Brazilian</button>
+  <button class="collection-btn" onclick="filterCollection('peruvian')">Peruvian</button>
+  <button class="collection-btn" onclick="filterCollection('bodywave')">Body Wave</button>
+  <button class="collection-btn" onclick="filterCollection('curly')">Curly</button>
+  <button class="collection-btn" onclick="filterCollection('deepwave')">Deep Wave</button>
+</section>
+
+<!-- PRODUCTS GRID -->
+<section class="products">
+  <h2>Products</h2>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- MODAL -->
+<div id="productModal" class="modal hidden">
+  <div class="modal-content">
+    <h3 id="modalProductName"></h3>
+
+    <label for="inchSelect">Select Inches</label>
+    <select id="inchSelect"></select>
+
+    <!-- ✅ ADDED -->
+    <label for="quantity">Quantity</label>
+    <input type="number" id="quantity" value="1" min="1" />
+
+    <div class="modal-price" id="modalPrice"></div>
+
+    <button class="btn-primary" onclick="addToCart()">Add to Cart</button>
+    <button class="modal-close" onclick="closeModal()">Cancel</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© Thando & Anele's Hair Studio. All rights reserved.</p>
+</footer>
+
+<script>
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  let activeProduct = null;
+
+  const products = [
+    {
+      id: "brazilian1",
+      name: "Brazilian Lace Wig",
+      collection: "brazilian",
+      image: "https://i.postimg.cc/pr64j2Nn/Whats-App-Image-2026-01-22-at-00-33-04.jpg", // ✅ ADDED
+      variants: { 16: 1200, 18: 1350, 20: 1550, 22: 1750 }
+    },
+    {
+      id: "peruvian1",
+      name: "Peruvian Straight Wig",
+      collection: "peruvian",
+      image: "https://i.postimg.cc/QCKWwX68/Whats-App-Image-2026-01-22-at-00-33-05.jpg", // ✅ ADDED
+      variants: { 16: 1350, 18: 1500, 20: 1700, 22: 1900, 24: 2100 }
+    },
+    {
+      id: "bodywave1",
+      name: "Body Wave Lace Wig",
+      collection: "bodywave",
+      image: "https://i.postimg.cc/h4mL2rNt/Whats-App-Image-2026-01-22-at-00-33-05-(1).jpg", // ✅ ADDED
+      variants: { 14: 1250, 16: 1400, 18: 1550, 20: 1750, 22: 1950 }
+    },
+    {
+      id: "curly1",
+      name: "Curly Lace Wig",
+      collection: "curly",
+      image: "https://i.postimg.cc/pr64j2Nn/Whats-App-Image-2026-01-22-at-00-33-04.jpg", // ✅ ADDED
+      variants: { 14: 1250, 16: 1400, 18: 1550, 20: 1750 }
+    },
+    {
+      id: "deepwave1",
+      name: "Deep Wave Lace Wig",
+      collection: "deepwave",
+      image: "https://i.postimg.cc/QCKWwX68/Whats-App-Image-2026-01-22-at-00-33-05.jpg", // ✅ ADDED
+      variants: { 14: 1200, 16: 1350, 18: 1500, 20: 1700, 22: 1900 }
+    }
+  ];
+
+  function renderProducts(list) {
+    const grid = document.getElementById("productGrid");
+    grid.innerHTML = "";
+
+    list.forEach(product => {
+      const card = document.createElement("div");
+      card.className = "product-card";
+
+      const priceRange = Math.min(...Object.values(product.variants));
+
+      card.innerHTML = `
+        <img src="${product.image}" alt="${product.name}" class="product-img" /> <!-- ✅ ADDED -->
+        <h3>${product.name}</h3>
+        <p>Collection: ${product.collection}</p>
+        <p class="price">From R${priceRange}</p>
+        <button onclick="openModal('${product.id}')">Add to Cart</button>
+      `;
+
+      grid.appendChild(card);
+    });
+  }
+
+  function filterCollection(collection) {
+    const buttons = document.querySelectorAll(".collection-btn");
+    buttons.forEach(btn => btn.classList.remove("active"));
+
+    event.target.classList.add("active");
+
+    if (collection === "all") {
+      renderProducts(products);
+      return;
+    }
+
+    const filtered = products.filter(p => p.collection === collection);
+    renderProducts(filtered);
+  }
+
+  function openModal(id) {
+    activeProduct = products.find(p => p.id === id);
+
+    document.getElementById("modalProductName").innerText =
+      activeProduct.name;
+
+    const select = document.getElementById("inchSelect");
+    select.innerHTML = "";
+
+    for (let inch in activeProduct.variants) {
+      const option = document.createElement("option");
+      option.value = inch;
+      option.textContent = inch + " inches";
+      select.appendChild(option);
+    }
+
+    document.getElementById("quantity").value = 1; // ✅ ADDED
+    select.onchange = updatePrice;
+    document.getElementById("quantity").oninput = updatePrice; // ✅ ADDED
+
+    updatePrice();
+    document.getElementById("productModal").classList.remove("hidden");
+  }
+
+  function updatePrice() {
+    const inch = document.getElementById("inchSelect").value;
+    const qty = parseInt(document.getElementById("quantity").value);
+    const unitPrice = activeProduct.variants[inch];
+    const total = unitPrice * qty;
+
+    document.getElementById("modalPrice").innerText =
+      "Price: R" + total;
+  }
+
+  function closeModal() {
+    document.getElementById("productModal").classList.add("hidden");
+  }
+
+  function addToCart() {
+    const inch = document.getElementById("inchSelect").value;
+    const qty = parseInt(document.getElementById("quantity").value);
+
+    cart.push({
+      name: activeProduct.name,
+      inches: inch,
+      qty: qty, // ✅ ADDED
+      price: activeProduct.variants[inch] * qty // ✅ FIXED
+    });
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    closeModal();
+  }
+
+  renderProducts(products);
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cart</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Your CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="navbar">
+  <div class="logo">
+    <img src="https://i.postimg.cc/x8GCtFR5/thando-logo.png" alt="Hair Studio Logo" class="logo-img" />
+    Thando & Anele's Hair Studio
+  </div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="cart.html">Cart</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</header>
+
+<!-- CART -->
+<section class="cart-section">
+  <h2>Your Cart</h2>
+
+  <div class="cart-items" id="cartItems"></div>
+
+  <div class="cart-summary" id="cartSummary"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© Thando & Anele's Hair Studio. All rights reserved.</p>
+</footer>
+
+<script>
+  // ⚠️ Matches shop page key
+  let cart = JSON.parse(localStorage.getItem("hairCart")) || [];
+
+  function renderCart() {
+    const cartItems = document.getElementById("cartItems");
+    const cartSummary = document.getElementById("cartSummary");
+
+    cartItems.innerHTML = "";
+    cartSummary.innerHTML = "";
+
+    if (cart.length === 0) {
+      cartItems.innerHTML = `
+        <div class="cart-empty">
+          <p>Your cart is empty.</p>
+        </div>
+      `;
+      return;
+    }
+
+    let total = 0;
+
+    cart.forEach((item, index) => {
+      const itemTotal = item.price * item.qty;
+      total += itemTotal;
+
+      cartItems.innerHTML += `
+        <div class="cart-item">
+          <div>
+            <h3>${item.name}</h3>
+            <p>Quantity: ${item.qty}</p>
+          </div>
+          <div>
+            <p class="price">R${itemTotal}</p>
+            <button onclick="removeItem(${index})">Remove</button>
+          </div>
+        </div>
+      `;
+    });
+
+    cartSummary.innerHTML = `
+      <h3>Order Summary</h3>
+      <div class="summary-line">
+        <span>Subtotal</span>
+        <span>R${total}</span>
+      </div>
+      <div class="summary-line total">
+        <span>Total</span>
+        <span>R${total}</span>
+      </div>
+      <button class="btn-primary" onclick="checkout()">Checkout on WhatsApp</button>
+    `;
+  }
+
+  function removeItem(index) {
+    cart.splice(index, 1);
+    localStorage.setItem("hairCart", JSON.stringify(cart));
+    renderCart();
+  }
+
+  function checkout() {
+    let message = "Hi Anele, I'd like to order:\n";
+    let total = 0;
+
+    cart.forEach(item => {
+      const itemTotal = item.price * item.qty;
+      message += `- ${item.name} x${item.qty} - R${itemTotal}\n`;
+      total += itemTotal;
+    });
+
+    message += `Total: R${total}`;
+
+    const phone = "27659945610";
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    window.location.href = url;
+  }
+
+  renderCart();
+</script>
+
+</body>
+</html>
+
+
+
+

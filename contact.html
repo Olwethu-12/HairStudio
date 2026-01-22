@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="navbar">
+  <div class="logo">
+    <img src="https://i.postimg.cc/x8GCtFR5/thando-logo.png" alt="Hair Studio Logo" class="logo-img" />
+    Thando & Anele's Hair Studio
+  </div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="cart.html">Cart</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</header>
+
+<section class="hero">
+  <h2>Contact</h2>
+  <p>If you have any questions, want to place an order, or need help choosing the right wig, send us a message.</p>
+</section>
+
+<section class="contact-page">
+  <div class="contact-card">
+    <h3>Contact Details</h3>
+
+    <div class="contact-line">
+      <span class="contact-label">WhatsApp</span>
+      <span class="contact-value">+27 65 994 5610</span>
+    </div>
+
+    <div class="contact-line">
+      <span class="contact-label">Email</span>
+      <span class="contact-value">hairstudio@example.com</span>
+    </div>
+
+    <div class="contact-line">
+      <span class="contact-label">Working Hours</span>
+      <span class="contact-value">Mon - Fri: 9am - 6pm</span>
+    </div>
+
+    <div class="social-section">
+      <h3>Follow Us</h3>
+      <div class="social-links">
+        <a href="#" class="social-link">Instagram</a>
+        <a href="#" class="social-link">TikTok</a>
+        <a href="#" class="social-link">Facebook</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-card">
+    <h3>Send a Message</h3>
+
+    <input type="text" id="name" placeholder="Your Name">
+    <input type="email" id="email" placeholder="Your Email">
+    <textarea id="message" placeholder="Your Message"></textarea>
+    <button class="btn-primary" onclick="submitForm()">Send Message</button>
+  </div>
+</section>
+
+<section class="return-policy">
+  <div class="policy-card">
+    <h3>Return Policy</h3>
+    <p>
+      We accept returns within 7 days of delivery if the product is unused and in its original packaging. 
+      Please note that wigs are not eligible for returns if they have been opened or worn.
+    </p>
+    <p>
+      To request a return, contact us on WhatsApp with your order number and reason for return.
+    </p>
+
+    <button class="btn-primary" onclick="openWhatsAppReturn()">Request a Return</button>
+  </div>
+</section>
+
+<section class="faq-section">
+  <div class="faq-card">
+    <h3>Frequently Asked Questions</h3>
+
+    <div class="faq-item">
+      <h4>How long does shipping take?</h4>
+      <p>Shipping usually takes 2–5 business days.</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>Can I exchange my wig?</h4>
+      <p>Exchanges are allowed only if the wig is unused and still sealed.</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>Do you offer installation?</h4>
+      <p>Yes. Contact us via WhatsApp to book an appointment.</p>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>© Thando & Anele's Hair Studio. All rights reserved.</p>
+</footer>
+
+<script>
+  function openWhatsAppReturn() {
+    const phone = "27659945610"; // correct format without + or spaces
+    const message = "Hi, I want to request a return.";
+
+    const encodedMessage = encodeURIComponent(message);
+    window.location.href = `https://wa.me/${phone}?text=${encodedMessage}`;
+  }
+
+  function submitForm() {
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !message) {
+      alert("Please fill in all fields.");
+      return;
+    }
+
+    const phone = "27659945610"; // your WhatsApp number
+    const fullMessage = `Hi, my name is ${name}.\nEmail: ${email}\nMessage: ${message}`;
+
+    const encodedMessage = encodeURIComponent(fullMessage);
+    window.location.href = `https://wa.me/${phone}?text=${encodedMessage}`;
+  }
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
